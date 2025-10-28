@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentVote - EXHIST Election Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-content">
+<a href="#home" class="logo" onclick="showPage('home')">
+    <img src="image/logo.jpg" alt="StudentVote Logo" class="logo-img">
+    StudentVote
+</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" onclick="showPage('home'); setActiveLink(this)">Home</a></li>
+                <li><a href="#login" class="nav-link" onclick="showPage('login'); setActiveLink(this)">Login</a></li>
+                <li><a href="#register" class="nav-link" onclick="showPage('register'); setActiveLink(this)">Register</a></li>
+                <li><a href="#dashboard" class="nav-link" onclick="showPage('dashboard'); setActiveLink(this)">Dashboard</a>
+                </li>
+                <li><a href="#voting" class="nav-link" onclick="showPage('voting'); setActiveLink(this)">Vote</a></li>
+                <li><a href="#results" class="nav-link" onclick="showPage('results'); setActiveLink(this)">Results</a></li>
+                <li><a href="#profile" class="nav-link" onclick="showPage('profile'); setActiveLink(this)">Profile</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Home Page -->
+            <section id="home" class="page-content active">
+                <div class="hero">
+                    <h1>Your Voice Matters</h1>
+                    <p>Join thousands of students shaping the future of our EXHIST campus. Vote for the leaders who represent your
+                        vision and values.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showPage('register')">
+                            Get Started
+                        </a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('login')">
+                            Login
+                        </a>
+                    </div>
+                </div>
+        
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">5K+</span>
+                        <div class="stat-label">Active Voters</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">23</span>
+                        <div class="stat-label">Elections</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">98%</span>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24/7</span>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+        
+                <div
+                    style="background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center;">
+                    <h2 style="color: #2d3748; margin-bottom: 1rem; font-size: 2rem;">Why Choose EXHIST StudentVote?</h2>
+                    <p style="color: #718096; font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.7;">
+                        Our platform ensures secure, transparent, and accessible voting for all students.
+                        Every vote is counted, and every voice is heard. Join the democratic process
+                        that powers student leadership across campus.
+                    </p>
+                </div>
+            </section>
+    
+            <!-- Login Page -->
+            <section id="login" class="page-content">
+                <div class="auth-container">
+                    <h2 class="auth-title">Welcome Back to EXHIST Vote plartform</h2>
+                    <div class="success-message" id="loginSuccess">
+                        Welcome back! You've successfully logged in.
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" class="form-input" placeholder="student@university.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Sign In <span class="loading" id="loginLoading" style="display: none;"></span>
+                        </button>
+                    </form>
+                    <div class="auth-links">
+                        <p>Don't have an account? <a href="#" onclick="showPage('register')">Sign up here</a></p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Register Page -->
+            <section id="register" class="page-content">
+                <div class="auth-container">
+                    <h2 class="auth-title">Create Account</h2>
+                    <div class="success-message" id="registerSuccess">
+                        Account created successfully! You can now login.
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" class="form-input" placeholder="student@university.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerStudentId">Student ID</label>
+                            <input type="text" id="registerStudentId" class="form-input" placeholder="2023001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" class="form-input" placeholder="Create a password"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirm Password</label>
+                            <input type="password" id="registerConfirmPassword" class="form-input"
+                                placeholder="Confirm your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Create Account <span class="loading" id="registerLoading" style="display: none;"></span>
+                        </button>
+                    </form>
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="#" onclick="showPage('login')">Sign in here</a></p>
+                    </div>
+                </div>
+                      
+            </section>
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page-content">
+                <div class="dashboard-header">
+                    <div class="welcome-message">Welcome back, Lum!</div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="showPage('voting')">Vote Now</button>
+                        <button class="btn btn-secondary" onclick="showPage('profile')">My Profile</button>
+                    </div>
+                </div>
+            
+                <h2 style="color: #2d3748; margin-bottom: 2rem; font-size: 1.8rem;">Active Elections</h2>
+                <div class="dashboard-grid">
+                    <div class="election-card" onclick="showPage('voting')">
+                        <div class="election-title">Student Council President</div>
+                        <div class="election-meta">Closes in 3 days • 1,247 votes cast</div>
+                        <span class="election-status status-active">Active</span>
+                        <div class="quick-actions" style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Vote Now</button>
+                        </div>
+                    </div>
+            
+                    <div class="election-card">
+                        <div class="election-title">Academic Senate Representative</div>
+                        <div class="election-meta">Closes in 7 days • 892 votes cast</div>
+                        <span class="election-status status-active">Active</span>
+                        <div class="quick-actions" style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Vote Now</button>
+                        </div>
+                    </div>
+            
+                    <div class="election-card">
+                        <div class="election-title">Budget Committee Members</div>
+                        <div class="election-meta">Opens in 2 days • Upcoming</div>
+                        <span class="election-status status-upcoming">Upcoming</span>
+                    </div>
+            
+                    <div class="election-card">
+                        <div class="election-title">Sustainability Officer</div>
+                        <div class="election-meta">Closed • Results available</div>
+                        <span class="election-status status-closed">Closed</span>
+                        <div class="quick-actions" style="margin-top: 1rem;">
+                            <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;"
+                                onclick="showPage('results')">View Results</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 style="color: #2d3748; margin-bottom: 1rem;">📢 Announcements</h3>
+                    <div style="color: #718096; line-height: 1.6;">
+                        <p><strong>New Feature:</strong> Mobile voting is now available! Vote securely from anywhere on EXHIST campus using
+                            our mobile-optimized platform.</p>
+                        <br>
+                        <p><strong>Upcoming:</strong> Don't miss the candidate forums next week. Meet your potential leaders and ask
+                            important questions.</p>
+                    </div>
+                </div>
+                      
+            </section>
+            <!-- Voting Page -->
+            <section id="voting" class="page-content">
+                <div class="voting-container">
+                    <div class="election-header">
+                        <h1 class="election-name">Student Council President</h1>
+                        <p class="election-description">
+                            The Student Council President serves as the primary representative of the student body,
+                            advocating for student interests in university governance and leading initiatives that
+                            impact EXHIST campus life. This election will determine leadership for the 2025-2026 academic year.
+                        </p>
+                        <div class="voting-progress">
+                            <div class="voting-progress-bar"></div>
+                        </div>
+                        <p style="color: #718096; text-align: center;">65% of eligible students have voted</p>
+                    </div>
+            
+                    <div class="success-message" id="voteSuccess">
+                        Thank you for voting! Your vote has been recorded securely.
+                    </div>
+            
+                    <form id="votingForm">
+                        <div class="candidate-grid">
+                            <div class="candidate-card" data-candidate="1">
+                                <div class="profile-avatar">
+                                    <img src="image/mr.jpg" alt="Profile Picture" class="profile-img">
+                                </div>
+                                <div class="candidate-info">
+                                    <h3></h3>Fru Nelson
+                                    <p>Current Vice President • Policy & Advocacy Focus</p>
+                                </div>
+                                <div class="vote-count">1,247 votes</div>
+                            </div>
+            
+                            <div class="candidate-card" data-candidate="2">
+                            <div class="profile-avatar">
+                                <img src="image/dan.jpg" alt="Profile Picture" class="profile-img">
+                            </div>
+                                <div class="candidate-info">
+                                    <h3>Aboki Tony</h3>
+                                    <p>Sustainability Advocate • Community Engagement</p>
+                                </div>
+                                <div class="vote-count">1,103 votes</div>
+                            </div>
+            
+                            <div class="candidate-card" data-candidate="3">
+                                <div class="profile-avatar">
+                                    <img src="image/vic.jpg" alt="Profile Picture" class="profile-img">
+                                </div>
+                                <div class="candidate-info">
+                                    <h3>Khan liam</h3>
+                                    <p>Tech Innovation Lead • Academic Affairs</p>
+                                </div>
+                                <div class="vote-count">956 votes</div>
+                            </div>
+                        </div>
+            
+                        <button type="submit" class="vote-button" id="submitVote">
+                            Submit Vote <span class="loading" id="voteLoading" style="display: none;"></span>
+                        </button>
+                    </form>
+            
+                    <div
+                        style="background: #f7fafc; padding: 1.5rem; border-radius: 10px; margin-top: 2rem; border-left: 4px solid #667eea;">
+                        <h3 style="color: #2d3748; margin-bottom: 0.5rem;">ℹ Voting Information</h3>
+                        <p style="color: #718096; font-size: 0.95rem;">
+                            Your vote is anonymous and secure. You can only vote once per election.
+                            Results will be available after polls close on December 15th.
+                        </p>
+                    </div>
+                </div>
+                      
+            </section>
+            <!-- Results Page -->
+            <section id="results" class="page-content">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h1 class="results-title">Election Results</h1>
+                        <p class="results-subtitle">Official results for the Fall 2025 Student Government Elections</p>
+                    </div>
+            
+                    <div class="results-grid">
+                        <!-- Student Council President Results -->
+                        <div class="position-results">
+                            <h2 class="position-title">🏛 Student Council President</h2>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Bih Glory</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 45%"></div>
+                                    </div>
+                                    <div class="candidate-votes">1,856 votes (45%)</div>
+                                    <span class="winner-badge">WINNER</span>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Fru Daniel</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 35%"></div>
+                                    </div>
+                                    <div class="candidate-votes">1,442 votes (35%)</div>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Nde Godlove</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 20%"></div>
+                                    </div>
+                                    <div class="candidate-votes">824 votes (20%)</div>
+                                </div>
+                            </div>
+                            <p style="color: #718096; font-size: 0.9rem; margin-top: 1rem;">
+                                Total votes: 4,122 • Turnout: 82% • Election closed December 15th
+                            </p>
+                                      
+                        </div>
+                        <!-- Academic Senate Results -->
+                        <div class="position-results">
+                            <h2 class="position-title">📚 Academic Senate Representative</h2>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Nanjo elvira</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 52%"></div>
+                                    </div>
+                                    <div class="candidate-votes">2,134 votes (52%)</div>
+                                    <span class="winner-badge">WINNER</span>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Nsuh Brian</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 48%"></div>
+                                    </div>
+                                    <div class="candidate-votes">1,978 votes (48%)</div>
+                                </div>
+                            </div>
+                            <p style="color: #718096; font-size: 0.9rem; margin-top: 1rem;">
+                                Total votes: 4,112 • Turnout: 78% • Election closed December 10th
+                            </p>
+                        </div>
+                        
+                        <!-- Budget Committee Results -->
+                        <div class="position-results">
+                            <h2 class="position-title">💰 Budget Committee (3 Seats)</h2>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Kinyuy Jesica</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 28%"></div>
+                                    </div>
+                                    <div class="candidate-votes">1,123 votes (28%)</div>
+                                    <span class="winner-badge">ELECTED</span>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Djumeta Erenstine</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 25%"></div>
+                                    </div>
+                                    <div class="candidate-votes">1,002 votes (25%)</div>
+                                    <span class="winner-badge">ELECTED</span>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Moh Dora</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 22%"></div>
+                                    </div>
+                                    <div class="candidate-votes">881 votes (22%)</div>
+                                    <span class="winner-badge">ELECTED</span>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Kimbi David</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 18%"></div>
+                                    </div>
+                                    <div class="candidate-votes">721 votes (18%)</div>
+                                </div>
+                            </div>
+                            <div class="candidate-results">
+                                <div class="candidate-result-info">
+                                    <div class="candidate-name">Akwa Prudencia</div>
+                                    <div class="candidate-bar">
+                                        <div class="candidate-bar-fill" style="width: 7%"></div>
+                                    </div>
+                                    <div class="candidate-votes">280 votes (7%)</div>
+                                </div>
+                            </div>
+                            <p style="color: #718096; font-size: 0.9rem; margin-top: 1rem;">
+                                Total votes: 4,007 • Turnout: 75% • Election closed December 12th
+                            </p>
+                        </div>
+                        </div>
+                        
+                        <div
+                            style="background: #f7fafc; padding: 2rem; border-radius: 15px; text-align: center; border-left: 4px solid #48bb78;">
+                            <h3 style="color: #2d3748; margin-bottom: 1rem;">🎉 Congratulations to all elected officials!</h3>
+                            <p style="color: #718096; font-size: 1.1rem;">
+                                Thank you to all candidates for their dedication to student leadership.
+                                The new student government will begin their term on January 15th.
+                            </p>
+                        </div>
+                        </div>
+                              </section>
+                        <!-- Profile Page -->
+                        <section id="profile" class="page-content">
+                            <div class="profile-container">
+                                <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <img src="image/me.jpg" alt="Profile Picture" class="profile-img">
+                                </div>
+                                    <div class="profile-info">
+                                        <h1>Lum Precious</h1>
+                                        <p>lum.exhist@university.edu</p>
+                                        <p>Student ID: 2023001 • Software Engineering</p>
+                                        <div class="profile-stats">
+                                            <div class="stat-item">
+                                                <span class="stat-value">3</span>
+                                                <div class="stat-label">Elections Voted</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value">1</span>
+                                                <div class="stat-label">Active Elections</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value">100%</span>
+                                                <div class="stat-label">Participation Rate</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        
+                                <div class="voting-history">
+                                    <h2 class="history-title">Your Voting History</h2>
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <div class="history-election">Student Council President</div>
+                                            <div class="history-date">Voted on Dec 10, 2025</div>
+                                        </div>
+                                        <span style="color: #48bb78; font-weight: 500;">✓ Completed</span>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <div class="history-election">Academic Senate Representative</div>
+                                            <div class="history-date">Voted on Dec 8, 2025</div>
+                                        </div>
+                                        <span style="color: #48bb78; font-weight: 500;">✓ Completed</span>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <div class="history-election">Budget Committee Election</div>
+                                            <div class="history-date">Voted on Dec 5, 2025</div>
+                                        </div>
+                                        <span style="color: #48bb78; font-weight: 500;">✓ Completed</span>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <div class="history-election">Sustainability Officer</div>
+                                            <div class="history-date">Eligible to vote</div>
+                                        </div>
+                                        <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;"
+                                            onclick="showPage('voting')">Vote Now</button>
+                                    </div>
+                                </div>
+                        
+                                <div
+                                    style="background: white; padding: 2rem; border-radius: 15px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                                    <h3 style="color: #2d3748; margin-bottom: 1rem;">Account Settings</h3>
+                                    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                                        <button class="btn btn-secondary" style="flex: 1; min-width: 150px;">Update Email</button>
+                                        <button class="btn btn-secondary" style="flex: 1; min-width: 150px;">Change Password</button>
+                                        <button class="btn btn-secondary" style="flex: 1; min-width: 150px;">Privacy Settings</button>
+                                        <button class="btn btn-secondary" style="flex: 1; min-width: 150px;"
+                                            onclick="showPage('dashboard')">Back to Dashboard</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                            </main>
+                        <!-- Footer -->
+                       <footer class="student-footer">
+  
+
+  <div class="footer-container">
+    <!-- About -->
+    <div>
+      <h5>🗳 StudentVote</h5>
+      <p>
+        A secure and transparent digital EXHIST voting platform for students. 
+        Participate in campus elections anytime, anywhere — your voice matters!
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h6>Quick Links</h6>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#login">Login</a></li>
+        <li><a href="index.html#register">Register</a></li>
+        <li><a href="index.html#dashboard">Dashboard</a></li>
+        <li><a href="index.html#voting">Vote</a></li>
+        <li><a href="index.html#results">Results</a></li>
+        <li><a href="index.html#profile">Profile</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h6>Resources</h6>
+      <ul>
+        <li><a href="index.html#faq">FAQs</a></li>
+        
+        <li><a href="index.html#contact">Contact Us</a></li>
+        <li><a href="index.html#privacy">Privacy Policy</a></li>
+        <li><a href="index.html#terms">Terms of Use</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div>
+      <h6>Stay Updated</h6>
+      <p>Subscribe to receive the latest election updates and announcements.</p>
+      <form id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+<div class="footer-bottom">
+    <p>© <span id="year"></span> StudentVote. All Rights Reserved.</p>
+    <div class="social-links">
+        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://wa.me/1234567890" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://t.me/" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+        <a href="mailto:info@studentvote.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+
+</footer>
+               <script src="script.js"></script>     
+                      
+    </body>
+    
+    </html>
